@@ -22,7 +22,7 @@ function serveStatic(req, res) {
   const url = new URL(req.url, 'http://x');
   let file = url.pathname === '/' ? '/index.html' : url.pathname;
   file = path.normalize(path.join(APP_DIR, file));
-  if (!file.startsWith(APP_DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('Not found'); return; }
+  if (!file.startsWith(APP_DIR + path.sep) ||!fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('Not found'); return; }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
   fs.createReadStream(file).pipe(res);
 }
